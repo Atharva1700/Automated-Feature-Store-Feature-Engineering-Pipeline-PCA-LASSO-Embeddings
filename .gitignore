@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+artifacts/
+*.parquet
+*.db
+.feast/
+feature_repo/data/*.parquet
+.env
+.DS_Store
+*.egg-info/

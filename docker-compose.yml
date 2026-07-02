@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: feature_store_pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: feast
+      POSTGRES_PASSWORD: feast
+      POSTGRES_DB: feature_store
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  pipeline:
+    build: .
+    container_name: feature_pipeline
+    depends_on:
+      - postgres
+    environment:
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_USER: feast
+      PG_PASSWORD: feast
+      PG_DB: feature_store
+    volumes:
+      - .:/app
+    command: ["python", "-m", "src.pipeline"]
+
+volumes:
+  pg_data:

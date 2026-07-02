@@ -1,0 +1,21 @@
+project: automated_feature_store
+registry: data/registry.db
+provider: local
+
+online_store:
+  type: postgres
+  host: ${PG_HOST:-localhost}
+  port: ${PG_PORT:-5432}
+  database: ${PG_DB:-feature_store}
+  user: ${PG_USER:-feast}
+  password: ${PG_PASSWORD:-feast}
+
+offline_store:
+  type: postgres
+  host: ${PG_HOST:-localhost}
+  port: ${PG_PORT:-5432}
+  database: ${PG_DB:-feature_store}
+  user: ${PG_USER:-feast}
+  password: ${PG_PASSWORD:-feast}
+
+entity_key_serialization_version: 2
